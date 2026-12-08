@@ -39,7 +39,7 @@ text: |
 
   📄 [Download the presentation (PDF)](/content-images/content/docs/scewc26-215-mcd-sig_methodology_en.pdf)
 
-  https://www.youtube.com/watch?v=jcbSobAXkOo
+  [YouTube Video - Methodology](https://www.youtube.com/watch?v=jcbSobAXkOo)
 ---
 :::eh-avatar
 ---
@@ -123,7 +123,7 @@ text: |
 
   📄 [Download the presentation (PDF)](/content-images/content/docs/scewc26-217-mcd-sig_watering_en.pdf)
 
-  https://www.youtube.com/watch?v=MZmkJSIcJ70
+  [YouTube Video - Public Water Management](https://www.youtube.com/watch?v=MZmkJSIcJ70)
 ---
 :::eh-avatar
 ---
