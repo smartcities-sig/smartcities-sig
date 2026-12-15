@@ -993,3 +993,47 @@ This inventory summarizes object-to-model relationships; resource and property m
 | [Rain Gauge (3446)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3446.xml) | [WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md) | Conditional |
 | [LPWAN Mesh Connectivity (3447)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3447.xml) | [Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md) | Mapped |
 | [Anemometer (3449)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3449.xml) | [WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md) | Conditional |
+
+# Implementation Conformance and Verification
+
+## What the tests establish
+
+The [OMA LwM2M Client Conformance Tool](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/README.md) provides automated tests against a reference LwM2M server. Its [OMA Test Plan](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/OMA%20Test%20Plan.md) covers generic LwM2M client behaviour, while the [SCWG Test Plan](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/SCWG%20Test%20Plan.md) and [Smart Lighting test cases](https://github.com/OpenMobileAlliance/scwg-ETS-conformance-for-Smart-City/blob/illuminance/ETS/uCIFI-Test-Cases-Smart-Lighting.md) cover Smart City and lighting-specific behaviour.
+
+Passing these tests is evidence for the tested LwM2M and Smart Lighting behaviours; it does not by itself establish that an implementation correctly transforms its data into Smart Data Models, meets every mapping condition in this document, or satisfies a municipality's complete operational requirements. Verify those separately at the mapping and integration layers.
+
+## Test coverage to select
+
+| Test set | Main coverage | How to use it |
+|---|---|---|
+| [Generic mandatory](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/profiles/generic_mandatory.txt) and [optional](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/profiles/generic_optional.txt) profiles | Registration, access to resources, basic reads and writes, discovery, observation, and other client operations | Select cases applicable to the LwM2M version and functionality claimed by the implementation. |
+| [Smart Lighting mandatory profile](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/profiles/smart_lighting_mandatory.txt) | SL2.1 default dimming; SL3.1–3.2 electrical metering and energy; SL4.3–4.5 alarms; SL5.1–5.4 switching and dimming | Run for implementations claiming the mandatory Smart Lighting profile. |
+| [Smart Lighting optional profile](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/profiles/smart_lighting_optional.txt) | Optional configuration, monitoring, alarms, and manual override cases | Select cases corresponding to the implementation's supported features and claims. |
+| [Smart Lighting schedules profile](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/profiles/smart_lighting_schedules.txt) | SL6.1–6.5: simple and multi-program schedules, astronomical schedules, and run conditions | Run when the implementation supports the corresponding scheduler functionality. |
+| [Smart Lighting illuminance case (SL3.6)](https://github.com/OpenMobileAlliance/scwg-ETS-conformance-for-Smart-City/blob/illuminance/ETS/uCIFI-Test-Cases-Smart-Lighting.md) | Checks an illuminance reading from Object 3301 while changing the lamp command on Object 3416 | This is an optional case. Its [test module](https://github.com/OpenMobileAlliance/oma-conformance-tool/blob/illuminance/tests/test_uCIFI_3_6_illuminance_level.py) exists in the cited tool branch but is not listed in its generic `smart_lighting_mandatory.txt` or `smart_lighting_optional.txt` profile files; select it explicitly if applicable. |
+
+The plans distinguish mandatory and optional cases and include implementation/progress markers. Treat those markers as information about the test plan or tool, not as evidence that a particular Device Under Test (DUT) has passed. Check the profile files and test implementation in the tool revision being used: they can change independently of the test-plan documents.
+
+The cited test sets do not establish the semantic correctness of the mappings for Presence, TrafficFlowObserved, CrowdFlowObserved, WeatherObserved, or connectivity signal metrics. Nor do generic read or discovery tests verify unit conversion, observation windows, data-model requirements, or how the mapped data is consumed by a Digital Twin. Those items need mapping-specific checks as described below.
+
+### Relating the test cases to this mapping
+
+| Mapping area | Relevant cases in the cited plans | Coverage limitation |
+|---|---|---|
+| Illuminance observation (Capability 1) | Optional SL3.6 | Exercises Object 3301 with lamp switching; it is an environmental test and does not validate the full Smart Data Model mapping. |
+| Electrical monitoring, alarms, and control (Capabilities 2–3, 10) | SL2.1; SL3.1–3.4; SL4.3–4.6; SL5.1–5.5 | Covers selected lighting and electrical behaviours. Run only cases relevant to the implementation; it does not check every mapped electrical Resource or Smart Data Model property. |
+| Local programs and fallback (Capability 14) | SL6.1–6.5 | Exercises schedules and run conditions; it does not by itself prove safe behaviour during loss of supervisory communication or stale sensor inputs. |
+| Inventory and location (Capabilities 4 and 12) | SL1.3 and SL1.4 are defined in the Smart Lighting plan | The plan marks these as not fully supported by the test tool; confirm executable test availability before relying on them. |
+| Presence, traffic counts, weather observations, and signal metrics (Capabilities 10 and 13) | No dedicated semantic mapping tests are identified in the cited profiles | Add integration tests for units, ranges, time windows, sensor location, bearer-specific signal interpretation, and resulting Smart Data Model entities. Generic LwM2M read tests alone are insufficient. |
+
+## Verify the Smart Data Model mappings separately
+
+For each in-scope row in the [Mapping Inventory](#mapping-inventory), verify both the LwM2M evidence and the resulting Smart Data Model entity:
+
+- Read or observe the mapped LwM2M Resource and confirm its instance, access behaviour, value type, units, and update semantics against the relevant Object definition.
+- Apply the mapping and any required conversion; validate the resulting entity and property against the linked Smart Data Model specification, including required properties and value ranges.
+- Check that timestamps describe the measurement or event time, locations describe the measured asset or sensor, and count/energy values retain the required interval, reset, or accumulation context.
+- Exercise the conditional cases explicitly. Examples include defining Presence Boolean polarity; confirming supported vehicle categories and count windows; normalizing humidity; confirming temperature and wind units; retaining rain-gauge reset context; and mapping RSSI or LQI only when the bearer-specific metric is actually RSSI or IEEE 802.15.4 LQI.
+- Verify that the integration or Digital Twin preserves distinctions that cannot be represented directly by a single Smart Data Model property, rather than silently discarding them.
+
+The cited automated tests are useful for validating client interoperability and specified lighting behaviours, but this mapping-level validation is additional work. Where no applicable automated test exists, document the manual or project-specific test, its input conditions, expected result, evidence, and limitations. Add new automated tests when these mappings are part of the product's conformance claim.
