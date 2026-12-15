@@ -310,6 +310,7 @@ The model needs controlled observation-point semantics and links among sensors, 
 - Location (OMA) Object [#6](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 - Streetlight Control Cabinet (Smart Data Models) Object [#StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/doc/spec.md)
+- Weather Observed (Smart Data Model) [#WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md)
 
 ### Existing Object and Resource Evidence
 
@@ -321,11 +322,14 @@ The model needs controlled observation-point semantics and links among sensors, 
 
 | OMA Objects | OMA Resources | Smart Data Model Entities | Smart Data Model Properties |
 |---|---|---|---|
-| Location (6) | Latitude (1) | Streetlight | location |
-| Location (6) | Longitude (2) | Streetlight | location |
-| Location (6) | Latitude (1) | StreetlightControlCabinet | location |
-| Location (6) | Longitude (2) | StreetlightControlCabinet | location |
+| Location (6) | Latitude (0) | Streetlight | location |
+| Location (6) | Longitude (1) | Streetlight | location |
+| Location (6) | Latitude (0) | StreetlightControlCabinet | location |
+| Location (6) | Longitude (1) | StreetlightControlCabinet | location |
+| Location (6) | Latitude (0) | WeatherObserved | location |
+| Location (6) | Longitude (1) | WeatherObserved | location |
 
+Use the Client Location for `WeatherObserved.location` only when it represents the sensor's actual measurement location; otherwise supply the sensor-specific location.
 
 ---
 
@@ -643,7 +647,7 @@ Operational Context describes conditions such as electrical line quality or weat
 
 ## Capability Assessment
 
-Electrical line-quality monitoring is well covered by Objects 3418 and 3421. Environmental, presence and traffic measurements also exist, but optional Resources and missing links to monitored areas and lighting assets limit interoperable use for adaptive lighting.
+Electrical line-quality monitoring is well covered by Objects 3418 and 3421. Presence, traffic and weather observations have corresponding Smart Data Models, but only boolean presence states and suitably bounded, categorized counts map cleanly. Weather values require compatible units and observation context. Optional Resources and missing links to monitored areas and lighting assets still limit interoperable use for adaptive lighting.
 
 Profiles need to define required sensor categories, time windows, quality and freshness, relationships to lighting controls, and safe handling of invalid or stale inputs. Municipality policy and derived demand interpretation remain at the Smart Data Model/Digital Twin layer.
 
@@ -660,6 +664,10 @@ Profiles need to define required sensor categories, time windows, quality and fr
 - Wet Bulb Globe Temperature (OMA) Object [#3450](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3450.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 - Streetlight Control Cabinet (Smart Data Models) Object [#StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/doc/spec.md)
+- Presence (Smart Data Model) [#Presence](https://github.com/smart-data-models/dataModel.OCF/blob/master/Presence/doc/spec.md)
+- Traffic Flow Observed (Smart Data Model) [#TrafficFlowObserved](https://github.com/smart-data-models/dataModel.Transportation/blob/master/TrafficFlowObserved/doc/spec.md)
+- Crowd Flow Observed (Smart Data Model) [#CrowdFlowObserved](https://github.com/smart-data-models/dataModel.Transportation/blob/master/CrowdFlowObserved/doc/spec.md)
+- Weather Observed (Smart Data Model) [#WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md)
 
 ### Existing Object and Resource Evidence
 
@@ -667,8 +675,9 @@ Profiles need to define required sensor categories, time windows, quality and fr
 |---|---|---|---|---|---|
 | [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/20-23` Low/High voltage thresholds and flags | 1 / uCIFI | — | — | Direct operational-context signal for distinguishing supply-quality problems from luminaire faults. |
 | [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/41-53` voltage sag/swell/cut counters and thresholds | 1 / uCIFI | — | — | Power-quality event context at the cabinet feeder. |
-| [`3303`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3303.xml) Temperature<br />[`3304`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3304.xml) Humidity | Environmental readings | 1 / IPSO Alliance | — | — | Generic sensors can provide ambient context when deployed on lighting poles or cabinets. |
-| [`3446`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3446.xml) Rain Gauge<br />[`3449`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3449.xml) Anemometer | Rainfall and wind readings | 1 / uCIFI | — | — | Weather context relevant to visibility and lighting demand. |
+| [`3303`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3303.xml) Temperature<br />[`3304`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3304.xml) Humidity | `3303/5700`, `3304/5700` Sensor Value<br />`3303/5701`, `3304/5701` Sensor Units | 1 / IPSO Alliance | — | — | Maps to observed temperature and relative humidity when measurement units are known. |
+| [`3446`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3446.xml) Rain Gauge | `3446/1` Cumulated water value<br />`3446/3` Time of last reset<br />`3446/6` Reference period | 1 / uCIFI | — | — | Rainfall amount is reported in mm; preserve the reset/period context for cumulative values. |
+| [`3449`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3449.xml) Anemometer | `3449/5700` Sensor Value<br />`3449/5701` Sensor Units<br />`3449/5705` Compass Direction | 1 / uCIFI | — | — | Maps to wind speed and direction when units and direction convention are known. |
 | [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5500` Digital Input State | 1 / IPSO Alliance | M | Reusable | Digital-presence input; a profile must define active/clear interpretation. It is not an occupant count or user classification. |
 | [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5501` Digital Input Counter<br />`3302/5505` Digital Input Counter Reset | 1 / IPSO Alliance | O | Reusable | Cumulative active-state detections and reset; detections need not represent distinct people or vehicles. |
 | [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5903` Busy to Clear delay<br />`3302/5904` Clear to Busy delay | 1 / IPSO Alliance | O | Reusable | Transition delays are relevant to response latency and avoiding rapid oscillation, but do not guarantee end-to-end response time. |
@@ -695,7 +704,20 @@ Profiles need to define required sensor categories, time windows, quality and fr
 | Single-phase electrical meter (3421) | Instantaneous Power Factor (13) | StreetlightControlCabinet | powerFactorR<br />powerFactorS<br />powerFactorT |
 | Single-phase electrical meter (3421) | Reactive power export (19) | StreetlightControlCabinet | reactivePowerR<br />reactivePowerS<br />reactivePowerT |
 | Single-phase electrical meter (3421) | Voltage (1) | StreetlightControlCabinet | voltageR<br />voltageS<br />voltageT |
+| Presence (3302) | Digital Input State (5500) | Presence | value |
+| Traffic Counter (3432) | Vehicle type (0) | TrafficFlowObserved | vehicleType |
+| Traffic Counter (3432) | Cumulated number during last period (7-9) | TrafficFlowObserved | intensity |
+| Traffic Counter (3432) | Vehicle type (0; value 47 = pedestrian)<br />Cumulated number during last period (7-9) | CrowdFlowObserved | peopleCount |
+| Temperature (3303) | Sensor Value (5700) | WeatherObserved | temperature |
+| Humidity (3304) | Sensor Value (5700) | WeatherObserved | relativeHumidity |
+| Rain Gauge (3446) | Cumulated water value (1) | WeatherObserved | precipitation |
+| Anemometer (3449) | Sensor Value (5700) | WeatherObserved | windSpeed |
+| Anemometer (3449) | Compass Direction (5705) | WeatherObserved | windDirection |
+| Temperature (3303)<br />Humidity (3304)<br />Rain Gauge (3446)<br />Anemometer (3449) | Timestamp (5518) | WeatherObserved | dateObserved |
 
+Map the presence state after defining which Boolean value means presence detected. Map period counts only when the observation interval is known; use one traffic observation per supported vehicle category and period, translating only categories represented by the SDM `vehicleType` vocabulary. For pedestrian category 47, use `CrowdFlowObserved.peopleCount`. The Presence Object's cumulative Digital Input Counter (5501) counts active-state detections, not necessarily distinct people, and should not be mapped to `peopleCount`.
+
+Normalize relative humidity from percent to the `WeatherObserved.relativeHumidity` range (0–1). Confirm sensor units before mapping temperature or wind speed; map compass direction only when its convention matches the Smart Data Model. The rain-gauge value is cumulative since reset (1 mm = 1 L/m²), so retain the reset time or other accumulation-window context. `WeatherObserved` requires `dateObserved` and `location`; use the timestamp and Location Object only when they represent the measurement time and sensor location.
 
 ---
 
@@ -775,13 +797,14 @@ Asset Management Context represents ownership, maintenance responsibility, warra
 
 ## Capability Assessment
 
-Objects 3410, 3416 and 3417 provide useful device and luminaire lifecycle information, including installation date, manufacturer identity, operating hours and thresholds. Ownership, responsibility, contracts and warranty remain external administrative data.
+Objects 3, 3410, 3416 and 3417 provide useful device and luminaire lifecycle information, including device identifiers and versions, battery level, installation date, manufacturer identity, operating hours and thresholds. The Device Object's serial number, firmware version, battery level, hardware version and software version map to corresponding Smart Data Model Device properties; battery level requires normalization. Ownership, responsibility, contracts and warranty remain external administrative data.
 
 The Smart Data Model should join those records using persistent asset identifiers. The current model does not guarantee that links remain stable when a device is replaced.
 
 ## Data Model
 
 - Device (OMA) Object [#3](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml)
+- Device (Smart Data Model) [#Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md)
 - Device Extension (OMA) Object [#3410](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml)
 - Outdoor Lamp Controller (OMA) Object [#3416](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml)
 - Luminaire Asset (OMA) Object [#3417](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml)
@@ -791,7 +814,7 @@ The Smart Data Model should join those records using persistent asset identifier
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`3`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml) Device | `3/0` Manufacturer<br />`3/1` Model Number<br />`3/2` Serial Number | 0 / OMA | O | Reusable | Identifies the controlling device, not necessarily the physical luminaire. |
+| [`3`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml) Device | `3/2` Serial Number<br />`3/3` Firmware Version<br />`3/9` Battery Level<br />`3/18` Hardware Version<br />`3/19` Software Version | 0 / OMA | O | Reusable | Maps to SDM Device identity, version and battery properties; battery level requires conversion from 0–100 to 0–1. |
 | [`3410`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml) Device Extension | `3410/4` Asset identifier<br />`3410/5` Installation date<br />`3410/9` Device operating hours | 1 / uCIFI | O | Object-specific | Supports installation-date and operating-hours lifecycle tracking. |
 | [`3410`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml) Device Extension | `3410/7` Maintenance | 1 / uCIFI | O | Object-specific | Boolean flag indicating the device is currently in maintenance mode. |
 | [`3417`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml) Luminaire Asset | `3417/1` Asset GTIN<br />`3417/2` Year of manufacture<br />`3417/3` Week of manufacture | 1 / uCIFI | M GTIN<br />O year/week | Object-specific | Manufacturer-level lifecycle identity for the physical luminaire. |
@@ -799,7 +822,16 @@ The Smart Data Model should join those records using persistent asset identifier
 
 ## Mappable information
 
-No direct mapping of asset identifiers, installation, maintenance, or lifecycle Resources is identified in the lighting mapping source.
+| OMA Objects | OMA Resources | Smart Data Model Entities | Smart Data Model Properties |
+|---|---|---|---|
+| Device (3) | Serial Number (2) | Device | serialNumber |
+| Device (3) | Firmware Version (3) | Device | firmwareVersion |
+| Device (3) | Battery Level (9) | Device | batteryLevel |
+| Device (3) | Hardware Version (18) | Device | hardwareVersion |
+| Device (3) | Software Version (19) | Device | softwareVersion |
+| Device Extension (3410) | Installation Date (5) | Device | dateInstalled |
+
+Normalize Battery Level from the LwM2M percentage range (0–100) to the SDM `batteryLevel` range (0–1). Convert the LwM2M installation time to the ISO 8601 date-time format required by `Device.dateInstalled`.
 
 
 ---
@@ -840,6 +872,8 @@ The principal gap is a defined minimum profile subset for each transport technol
 ## Data Model
 
 - Device (OMA) Object [#3](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml)
+- Device (Smart Data Model) [#Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md)
+- Signal Strength (Smart Data Model) [#SignalStrength](https://github.com/smart-data-models/dataModel.OCF/blob/master/SignalStrength/doc/spec.md)
 - Connectivity Monitoring (OMA) Object [#4](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml)
 - Connectivity Statistics (OMA) Object [#7](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/7.xml)
 - LPWAN Communication (OMA) Object [#3412](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3412.xml)
@@ -861,7 +895,14 @@ The principal gap is a defined minimum profile subset for each transport technol
 
 ## Mappable information
 
-No direct mapping of connectivity or network-operability Resources is identified in the lighting mapping source.
+| OMA Objects | OMA Resources | Smart Data Model Entities | Smart Data Model Properties |
+|---|---|---|---|
+| Connectivity Monitoring (4) | Radio Signal Strength (2) | Device | rssi |
+| Connectivity Monitoring (4) | Link Quality (3) | SignalStrength | lqi |
+| LPWAN Communication (3412) | Received Signal Strength Indication (20) | Device | rssi |
+| LPWAN Mesh Connectivity (3447) | Received Signal Strength Indication (30) | Device | rssi |
+
+Map Connectivity Monitoring `4/2` to `Device.rssi` only when the selected bearer reports actual RSSI; for other bearers the resource may represent RSCP, RSRP or NRSRP instead. Map `4/3` to `SignalStrength.lqi` only when the bearer reports IEEE 802.15.4 LQI, not bearer-specific measures such as RxQual or RSRQ. The RSSI Resources mapped from Objects 4, 3412 and 3447 are in dBm, matching `Device.rssi`; because this property is single-valued, use the reading for the relevant interface.
 
 
 ---
@@ -924,3 +965,31 @@ Schedule Framework is described in details in https://www.openmobilealliance.org
 | Outdoor Lamp Controller (3416) | Command in action | Streetlight | powerState |
 
 The source mapping represents the resulting power state, but does not map a schedule, fallback mode, or transition into fallback.
+
+## Mapping Inventory
+
+This inventory summarizes object-to-model relationships; resource and property mappings, including their constraints, remain in the capability sections. “Mapped” means at least one resource-to-property mapping is identified. “Conditional” means the documented semantic or contextual requirements must be met.
+
+| LwM2M Object | Smart Data Model | Status |
+|---|---|---|
+| [Device (3)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml) | [Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md) | Mapped |
+| [Connectivity Monitoring (4)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml) | [Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md) | Conditional |
+| [Connectivity Monitoring (4)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml) | [SignalStrength](https://github.com/smart-data-models/dataModel.OCF/blob/master/SignalStrength/doc/spec.md) | Conditional |
+| [Location (6)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml) | [Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md) | Mapped |
+| [Location (6)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml) | [StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/doc/spec.md) | Mapped |
+| [Location (6)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml) | [WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md) | Conditional |
+| [Illuminance (3301)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml) | [Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md) | Mapped |
+| [Presence (3302)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) | [Presence](https://github.com/smart-data-models/dataModel.OCF/blob/master/Presence/doc/spec.md) | Conditional |
+| [Temperature (3303)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3303.xml) | [WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md) | Conditional |
+| [Humidity (3304)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3304.xml) | [WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md) | Conditional |
+| [Device Extension (3410)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml) | [Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md) | Mapped |
+| [LPWAN Communication (3412)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3412.xml) | [Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md) | Mapped |
+| [Outdoor Lamp Controller (3416)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) | [Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md) | Mapped |
+| [Electrical Monitor (3418)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) | [Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md) | Mapped |
+| [Single-Phase Electrical Meter (3421)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) | [StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/doc/spec.md) | Mapped |
+| [Three-Phase Electrical Meter Complement (3422)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml) | [StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/doc/spec.md) | Mapped |
+| [Traffic Counter (3432)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) | [TrafficFlowObserved](https://github.com/smart-data-models/dataModel.Transportation/blob/master/TrafficFlowObserved/doc/spec.md) | Conditional |
+| [Traffic Counter (3432)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) | [CrowdFlowObserved](https://github.com/smart-data-models/dataModel.Transportation/blob/master/CrowdFlowObserved/doc/spec.md) | Conditional |
+| [Rain Gauge (3446)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3446.xml) | [WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md) | Conditional |
+| [LPWAN Mesh Connectivity (3447)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3447.xml) | [Device](https://github.com/smart-data-models/dataModel.Device/blob/master/Device/doc/spec.md) | Mapped |
+| [Anemometer (3449)](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3449.xml) | [WeatherObserved](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec.md) | Conditional |
