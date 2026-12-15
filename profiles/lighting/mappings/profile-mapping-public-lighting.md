@@ -46,9 +46,7 @@ OMA is therefore not expected to represent all municipality context or answer mu
 This report uses the following source revisions:
 
 - Smart Cities SIG semantic framework branch: `smartcities-sig/assesment-framework`
-- Semantic framework commit: `8ad0acce94fdb7e5abed6b887a52d05543d111ef`
 - OMA LwM2M Registry branch: `lwm2m-registry/prod`
-- OMA LwM2M Registry commit: `02f68c93a2238b552aea481bb22aea6d49615839`
 
 The assessment is currently limited to:
 
@@ -118,7 +116,6 @@ The Registry does not provide a general, controlled link between an illuminance 
 ## Data Model
 
 - Illuminance (OMA) Object [#3301](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml)
-- Measurement Metadata (OMA) Object [#509](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/509.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 
 
@@ -130,7 +127,7 @@ The Registry does not provide a general, controlled link between an illuminance 
 | [`3301`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml) Illuminance | `3301/5700` Sensor Value                                     | 1 / IPSO Alliance | M                  | Reusable | Direct illuminance measurement. It does not identify the observation point or represented public space. |
 | [`3301`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml) Illuminance | `3301/5701` Sensor Units                                     | 1 / IPSO Alliance | O                  | Reusable | Conditional unit metadata.                                   |
 | [`3301`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml) Illuminance | `3301/5518` Timestamp                                        | 1 / IPSO Alliance | O                  | Reusable | Conditional measurement time.                                |
-| [`3301`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml) Illuminance | `3301/6042` Measurement Quality Indicator; `3301/6049` Measurement Quality Level | 1 / IPSO Alliance | O                  | Reusable | Conditional measurement quality.                             |
+| [`3301`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml) Illuminance | `3301/6042` Measurement Quality Indicator<br />`3301/6049` Measurement Quality Level | 1 / IPSO Alliance | O                  | Reusable | Conditional measurement quality.                             |
 | [`3301`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3301.xml) Illuminance | `3301/5750` Application Type                                 | 1 / IPSO Alliance | O                  | Reusable | Free text can describe a use case, but cannot reliably establish road-surface or pedestrian-area semantics. |
 
 
@@ -160,7 +157,7 @@ Infrastructure Output represents how the lighting infrastructure itself is behav
 | Q1 | Which existing LwM2M Objects and Resources represent infrastructure output? |
 | Q2 | How are operating states represented? |
 | Q3 | How are output measurements associated with the corresponding assets? |
-| Q4 | Which additional capabilities, if any, would improve representation of infrastructure behaviour? |
+| Q4 | Which additional capabilities, if any, would improve representation of infrastructure behavior? |
 
 **Municipality Operational Needs**
 
@@ -180,7 +177,6 @@ The main gap is an explicit reusable relationship linking controller and measure
 
 - Outdoor Lamp Controller (OMA) Object [#3416](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml)
 - Electrical Monitor (OMA) Object [#3418](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml)
-- Luminaire Asset (OMA) Object [#3417](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 
 ### Existing Object and Resource Evidence
@@ -188,26 +184,24 @@ The main gap is an explicit reusable relationship linking controller and measure
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
 | [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/3` Dimming level | 1 / uCIFI | M | Object-specific | Direct measured dimming level applied by the controller. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/5` Lamp failure<br />`3416/6` Lamp failure reason | 1 / uCIFI | O | Object-specific | Lamp fault flag and reason bitmask. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/7` Control gear failure<br />`3416/8` Control gear failure reason | 1 / uCIFI | O | Object-specific | Control-gear fault flag and reason bitmask. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/9` Relay failure<br />`3416/10` Day burner<br />`3416/11` Cycling failure<br />`3416/12` Control gear communication failure | 1 / uCIFI | O | Object-specific | Discrete operating-state anomalies, including relay and control-gear communication faults. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/21` Control gear temperature<br /> `3416/22` Control gear thermal derating<br />`3416/25` Control gear thermal shutdown | 1 / uCIFI | O | Object-specific | Thermal operating-state indicators; related counters are `3416/23` and `3416/26`. |
 | [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/40` Actual light color temperature | 1 / uCIFI | O | Object-specific | Conditional measured color-temperature output. |
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/44` Light source voltage; `3416/45` Light source current; `3416/46` Light source active power | 1 / uCIFI | O | Object-specific | Electrical output measured at the control-gear output, not the public-space result. |
-| [`3417`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml) Luminaire Asset | `3417/4` Nominal light output; `3417/7` Nominal input power | 1 / uCIFI | O | Object-specific | Nameplate capacity provides a reference for comparison with actual output. |
-| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/4` Active power; `3418/35` Dimming level | 1 / uCIFI | O | Object-specific | Metering-side power correlated with the dimming level in effect. |
-| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/1` Voltage; `3418/2` Current; `3418/5` Power factor | 1 / uCIFI | O | Object-specific | Supplementary electrical characteristics measured from the metering side. |
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/5` Lamp failure; `3416/6` Lamp failure reason | 1 / uCIFI | O | Object-specific | Lamp fault flag and reason bitmask. |
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/7` Control gear failure; `3416/8` Control gear failure reason | 1 / uCIFI | O | Object-specific | Control-gear fault flag and reason bitmask. |
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/9` Relay failure; `3416/10` Day burner; `3416/11` Cycling failure; `3416/12` Control gear communication failure | 1 / uCIFI | O | Object-specific | Discrete operating-state anomalies, including relay and control-gear communication faults. |
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/21` Control gear temperature; `3416/22` Control gear thermal derating; `3416/25` Control gear thermal shutdown | 1 / uCIFI | O | Object-specific | Thermal operating-state indicators; related counters are `3416/23` and `3416/26`. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/44` Light source voltage<br />`3416/45` Light source current<br />`3416/46` Light source active power | 1 / uCIFI | O | Object-specific | Electrical output measured at the control-gear output, not the public-space result. |
 | [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/65` Lamp max operating hours exceeded | 1 / uCIFI | O | Object-specific | End-of-life indicator driven by the configurable threshold `3416/64`. |
-| [`3417`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml) Luminaire Asset | `3417/1` Asset GTIN; `3417/13` Luminaire identification; `3417/14` Luminaire identification number | 1 / uCIFI | M GTIN; O identification | Object-specific | Identifies the physical luminaire but does not formally link its instance to the controlling `3416` instance. |
+| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/4` Active power<br />`3418/35` Dimming level | 1 / uCIFI | O | Object-specific | Metering-side power correlated with the dimming level in effect. |
+| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/1` Voltage<br />`3418/2` Current<br />`3418/5` Power factor | 1 / uCIFI | O | Object-specific | Supplementary electrical characteristics measured from the metering side. |
 
 ## Mappable information
 
 | OMA Objects | OMA Resources | Smart Data Model Entities | Smart Data Model Properties |
 |---|---|---|---|
-| Outdoor Lamp Controller (3416) | Command in action | Streetlight | powerState |
+| Outdoor Lamp Controller (3416) | Dimming Level (3) | Streetlight | powerState |
 | Outdoor Lamp Controller (3416) | Lamp ON timestamp (17) | Streetlight | dateLastSwitchingOn |
-| Outdoor Lamp Controller (3416) | TODO | Streetlight | dateLastSwitchingOff |
-| Outdoor Lamp Controller (3416) | Actual light color temperature (40) | TODO | TODO |
+| Outdoor Lamp Controller (3416) | - | Streetlight | dateLastSwitchingOff |
+| Outdoor Lamp Controller (3416) | Actual light color temperature (40) | - | - |
 
 
 ---
@@ -253,11 +247,11 @@ General aggregation and the relationship between consumed energy, the assets ser
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/6` Cumulated active energy; `3418/30` Reactive energy; `3418/36` Apparent energy; `3418/4` Active power; `3418/29` Reactive power; `3418/37` Apparent power | 1 / uCIFI | O | Object-specific | Provides cumulative energy and instantaneous power at an individual light point. |
-| [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/25` Active energy import; `3421/26` Active energy export; `3421/16` Active power import | 1 / uCIFI | M | Object-specific | Reports cumulative energy and instantaneous power at a single-phase feeder. |
-| [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/13` Instantaneous power factor; `3421/1` Voltage; `3421/6` Current; `3421/37-52` power-failure and voltage-sag/swell counters | 1 / uCIFI | M | Object-specific | Electrical-quality measurements support efficiency and anomaly analysis. |
-| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/5` Power factor; `3418/35` Dimming level | 1 / uCIFI | O | Object-specific | Associates power factor with the dimming level in effect for efficiency analysis. |
-| [`3422`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml) Three-Phase Electrical Meter Complement | `3422/17` Active energy import; `3422/8` Total active power import; `3422/36-38` L1/L2/L3 meter instances | 1 / uCIFI | M | Object-specific | Reports three-phase feeder totals and explicitly links the three constituent single-phase meter instances. |
+| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/6` Cumulated active energy<br />`3418/30` Reactive energy<br />`3418/36` Apparent energy<br />`3418/4` Active power `3418/29` Reactive power<br />`3418/37` Apparent power | 1 / uCIFI | O | Object-specific | Provides cumulative energy and instantaneous power at an individual light point. |
+| [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/25` Active energy import<br />`3421/26` Active energy export<br />`3421/16` Active power import | 1 / uCIFI | M | Object-specific | Reports cumulative energy and instantaneous power at a single-phase feeder. |
+| [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/13` Instantaneous power factor<br />`3421/1` Voltage<br />`3421/6` Current<br />`3421/37-52` power-failure and voltage-sag/swell counters | 1 / uCIFI | M | Object-specific | Electrical-quality measurements support efficiency and anomaly analysis. |
+| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/5` Power factor<br />`3418/35` Dimming level | 1 / uCIFI | O | Object-specific | Associates power factor with the dimming level in effect for efficiency analysis. |
+| [`3422`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml) Three-Phase Electrical Meter Complement | `3422/17` Active energy import<br />`3422/8` Total active power import<br />`3422/36-38` L1/L2/L3 meter instances | 1 / uCIFI | M | Object-specific | Reports three-phase feeder totals and explicitly links the three constituent single-phase meter instances. |
 
 ## Mappable information
 
@@ -314,11 +308,6 @@ The model needs controlled observation-point semantics and links among sensors, 
 ## Data Model
 
 - Location (OMA) Object [#6](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml)
-- Measurement Metadata (OMA) Object [#509](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/509.xml)
-- Device Extension (OMA) Object [#3410](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml)
-- Luminaire Asset (OMA) Object [#3417](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml)
-- Presence (OMA) Object [#3302](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml)
-- Traffic Counter (OMA) Object [#3432](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 - Streetlight Control Cabinet (Smart Data Models) Object [#StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/doc/spec.md)
 
@@ -326,11 +315,7 @@ The model needs controlled observation-point semantics and links among sensors, 
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`6`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml) Location | `6/0` Latitude; `6/1` Longitude | 0 / OMA | M | Object-specific | Represents the Client location; co-located Objects inherit it only by association. |
-| [`3417`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml) Luminaire Asset | `3417/1` Asset GTIN; `3417/13` Luminaire identification | 1 / uCIFI | M GTIN; O identification | Object-specific | Identifies the physical asset but not its observation point or location. |
-| [`3410`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml) Device Extension | `3410/4` Asset identifier | 1 / uCIFI | O | Object-specific | Free-text identifier could encode a pole or cabinet reference but has no controlled vocabulary. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence; [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/5750` Application Type; `3302/5751` Sensor Type; `3432/5751` Sensor Type | 1 / IPSO Alliance (3302); 1 / uCIFI (3432) | O | Reusable | Describes application or sensing technology, not physical detection point or monitored area. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/20` Label; `3432/21` UID | 1 / uCIFI | O | Object-specific | Names and identifies an analysis area without defining its geometry, lane, or lighting-asset relationship. |
+| [`6`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml) Location | `6/0` Latitude<br />`6/1` Longitude | 0 / OMA | M | Object-specific | Represents the Client location; co-located Objects inherit it only by association. |
 
 ## Mappable information
 
@@ -365,22 +350,17 @@ Observation Scope describes whether a measurement represents a single luminaire,
 
 | ID | Operational Need |
 |---|---|
-| L-0034 | Detect presence of pedestrians, vehicles and cyclists |
 | L-0043 | Reuse information and sensors across services when it makes sense |
 
 ## Capability Assessment
 
 Object identity conveys some scope implicitly: 3418 represents a light point, while 3421 and 3422 represent feeder-level measurements. Object 3422 explicitly links its three constituent 3421 meters, but this composition pattern is not generalized.
 
-Presence and traffic Objects do not fully define detection-zone geometry or overlapping coverage. General scope, represented-asset and aggregation semantics are still needed to prevent ambiguous or double-counted results.
-
 ## Data Model
 
 - Electrical Monitor (OMA) Object [#3418](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml)
 - Single-Phase Electrical Meter (OMA) Object [#3421](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml)
 - Three-Phase Electrical Meter Complement (OMA) Object [#3422](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml)
-- Presence (OMA) Object [#3302](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml)
-- Traffic Counter (OMA) Object [#3432](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 - Streetlight Control Cabinet (Smart Data Models) Object [#StreetlightControlCabinet](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/StreetlightControlCabinet/doc/spec.md)
 
@@ -390,9 +370,7 @@ Presence and traffic Objects do not fully define detection-zone geometry or over
 |---|---|---|---|---|---|
 | [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | Object identity | 1 / uCIFI | — | — | Object design implies a single light-point scope. |
 | [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | Object identity | 1 / uCIFI | — | — | Object design implies a single electrical feeder circuit; its served luminaires are not identified. |
-| [`3422`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml) Three-Phase Electrical Meter Complement | `3422/36-38` L1/L2/L3 Meter Instance; `3422/8` Total active power import; `3422/17` Active energy import | 1 / uCIFI | — | — | Explicitly identifies three constituent `3421` instances and reports their combined values. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5500` Digital Input State; `3302/5501` Digital Input Counter | 1 / IPSO Alliance | M state; O counter | Reusable | Provides digital detection and cumulative active-state detections, not occupancy count or spatial coverage. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/0` Vehicle type; `3432/21` UID | 1 / uCIFI | O | Object-specific | Category and area identity are conditional; geometry and lane scope are not defined. |
+| [`3422`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml) Three-Phase Electrical Meter Complement | `3422/36-38` L1/L2/L3 Meter Instance<br /> `3422/8` Total active power import<br />`3422/17` Active energy import | 1 / uCIFI | — | — | Explicitly identifies three constituent `3421` instances and reports their combined values. |
 
 ## Mappable information
 
@@ -445,16 +423,11 @@ Predicted and simulated values are not represented by the assessed lighting Obje
 ## Data Model
 
 - Outdoor Lamp Controller (OMA) Object [#3416](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml)
-- Electrical Monitor (OMA) Object [#3418](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml)
-- Presence (OMA) Object [#3302](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml)
-- Traffic Counter (OMA) Object [#3432](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml)
-- Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 
 ### Existing Object and Resource Evidence
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/41` Virtual power output | 1 / uCIFI | — | — | Describes a configured percentage of nominal power, not a direct measurement; the distinction is not machine-readable beyond the Resource description. |
 
 ## Mappable information
 
@@ -508,14 +481,14 @@ Time-series storage and historical comparison belong in the Smart Data Model. Pr
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller; [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3416/5518`, `3418/5518` Timestamp; `3416/6050`, `3418/6050` Fractional Timestamp | 1 / uCIFI (Common Resource) | O | Reusable | Consistent optional measurement time and sub-second precision. |
-| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/6` Cumulated active energy; `3418/7` Energy reset | 1 / uCIFI | O | Object-specific | Defines cumulative energy since the last counter reset. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence; [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/5518`, `3432/5518` Timestamp; `3302/6050`, `3432/6050` Fractional Timestamp | 1 / IPSO Alliance (3302); 1 / uCIFI (3432) | O | Reusable | Provides optional measurement timestamps and fractional seconds. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5903` Busy to Clear delay; `3302/5904` Clear to Busy delay | 1 / IPSO Alliance | O | Reusable | Configurable state-transition delays in milliseconds; these are not aggregation windows. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5501` Digital Input Counter; `3302/5505` Digital Input Counter Reset | 1 / IPSO Alliance | O | Reusable | Cumulative active-state detections and reset operation without a reset timestamp or counting-window boundary. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/1-3` cumulative count, reset, and today's count; `3432/4-6` measuring periods; `3432/7-9` counts during last periods | 1 / uCIFI | M `3432/3`; O others | Object-specific | Distinguishes reset, daily, and period counts; exact window boundaries and the timezone/day boundary for “today” are not explicit. |
-| [`7`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/7.xml) Connectivity Statistics | `7/8` Collection Period; `7/6` Start; `7/7` Stop | 0 / OMA | O | Reusable | Provides an explicit bounded collection-window pattern. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/4-6` Measuring periods; `3432/7-9` counts during last periods | 1 / uCIFI | O | Object-specific | Period durations and paired counts are available, but exact interval boundaries and rolling/aligned-window rules are not. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller<br />[`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3416/5518`, `3418/5518` Timestamp<br />`3416/6050`, `3418/6050` Fractional Timestamp | 1 / uCIFI (Common Resource) | O | Reusable | Consistent optional measurement time and sub-second precision. |
+| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/6` Cumulated active energy<br />`3418/7` Energy reset | 1 / uCIFI | O | Object-specific | Defines cumulative energy since the last counter reset. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence<br />[`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/5518`, `3432/5518` Timestamp<br />`3302/6050`, `3432/6050` Fractional Timestamp | 1 / IPSO Alliance (3302)<br />1 / uCIFI (3432) | O | Reusable | Provides optional measurement timestamps and fractional seconds. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5903` Busy to Clear delay<br />`3302/5904` Clear to Busy delay | 1 / IPSO Alliance | O | Reusable | Configurable state-transition delays in milliseconds; these are not aggregation windows. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5501` Digital Input Counter<br />`3302/5505` Digital Input Counter Reset | 1 / IPSO Alliance | O | Reusable | Cumulative active-state detections and reset operation without a reset timestamp or counting-window boundary. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/1-3` cumulative count, reset, and today's count<br />`3432/4-6` measuring periods<br />`3432/7-9` counts during last periods | 1 / uCIFI | M `3432/3`<br />O others | Object-specific | Distinguishes reset, daily, and period counts; exact window boundaries and the timezone/day boundary for “today” are not explicit. |
+| [`7`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/7.xml) Connectivity Statistics | `7/8` Collection Period<br />`7/6` Start<br />`7/7` Stop | 0 / OMA | O | Reusable | Provides an explicit bounded collection-window pattern. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/4-6` Measuring periods<br />`3432/7-9` counts during last periods | 1 / uCIFI | O | Object-specific | Period durations and paired counts are available, but exact interval boundaries and rolling/aligned-window rules are not. |
 
 ## Mappable information
 
@@ -523,7 +496,7 @@ Time-series storage and historical comparison belong in the Smart Data Model. Pr
 |---|---|---|---|
 | Outdoor Lamp Controller (3416) | Timestamp (5518) | Streetlight | observationDateTime |
 | Outdoor Lamp Controller (3416) | Lamp ON timestamp (17) | Streetlight | dateLastSwitchingOn |
-| Outdoor Lamp Controller (3416) | TODO | Streetlight | dateLastSwitchingOff |
+| Outdoor Lamp Controller (3416) | - | Streetlight | dateLastSwitchingOff |
 
 
 ---
@@ -562,8 +535,6 @@ Historical provenance and attribution to operators or work orders belong in the 
 ## Data Model
 
 - Outdoor Lamp Controller (OMA) Object [#3416](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml)
-- Presence (OMA) Object [#3302](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml)
-- Traffic Counter (OMA) Object [#3432](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 
 ### Existing Object and Resource Evidence
@@ -572,7 +543,6 @@ Historical provenance and attribution to operators or work orders belong in the 
 |---|---|---|---|---|---|
 | [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/54` Manual override active | 1 / uCIFI | — | — | Partially distinguishes externally supplied override behaviour from autonomous schedule execution. |
 | [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/2` Command in action | 1 / uCIFI | — | — | May result from an override, scheduled action, or another mechanism; no Resource identifies which source applied. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence; [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | Client endpoint, Object/Instance identity, and category Resource Instance identity for `3432` | 1 / IPSO Alliance (3302); 1 / uCIFI (3432) | — | — | Identifies the reporting stream, not necessarily the physical sensor behind an edge gateway. |
 
 ## Mappable information
 
@@ -624,11 +594,11 @@ Profiles should specify which measurements require quality metadata and how qual
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/6042` Measurement Quality Indicator; `3416/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the controller. |
-| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/6042` Measurement Quality Indicator; `3418/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the electrical monitor. |
-| [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/6042` Measurement Quality Indicator; `3421/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the meter. |
-| [`3422`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml) Three-Phase Electrical Meter Complement | `3422/6042` Measurement Quality Indicator; `3422/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the three-phase meter complement. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence; [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/6042`, `3432/6042` Measurement Quality Indicator; `3302/6049`, `3432/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Quality indicator (0–23) and level (0–100) are optional; absence does not prove a valid empty space or zero traffic. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/6042` Measurement Quality Indicator<br />`3416/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the controller. |
+| [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/6042` Measurement Quality Indicator<br />`3418/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the electrical monitor. |
+| [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/6042` Measurement Quality Indicator<br />`3421/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the meter. |
+| [`3422`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3422.xml) Three-Phase Electrical Meter Complement | `3422/6042` Measurement Quality Indicator<br />`3422/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality metadata is available on the three-phase meter complement. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence<br />[`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/6042`, `3432/6042` Measurement Quality Indicator<br />`3302/6049`, `3432/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Quality indicator (0–23) and level (0–100) are optional; absence does not prove a valid empty space or zero traffic. |
 
 ## Mappable information
 
@@ -697,22 +667,22 @@ Profiles need to define required sensor categories, time windows, quality and fr
 |---|---|---|---|---|---|
 | [`3418`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3418.xml) Electrical Monitor | `3418/20-23` Low/High voltage thresholds and flags | 1 / uCIFI | — | — | Direct operational-context signal for distinguishing supply-quality problems from luminaire faults. |
 | [`3421`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3421.xml) Single-Phase Electrical Meter | `3421/41-53` voltage sag/swell/cut counters and thresholds | 1 / uCIFI | — | — | Power-quality event context at the cabinet feeder. |
-| [`3303`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3303.xml) Temperature; [`3304`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3304.xml) Humidity | Environmental readings | 1 / IPSO Alliance | — | — | Generic sensors can provide ambient context when deployed on lighting poles or cabinets. |
-| [`3446`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3446.xml) Rain Gauge; [`3449`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3449.xml) Anemometer | Rainfall and wind readings | 1 / uCIFI | — | — | Weather context relevant to visibility and lighting demand. |
+| [`3303`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3303.xml) Temperature<br />[`3304`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3304.xml) Humidity | Environmental readings | 1 / IPSO Alliance | — | — | Generic sensors can provide ambient context when deployed on lighting poles or cabinets. |
+| [`3446`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3446.xml) Rain Gauge<br />[`3449`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3449.xml) Anemometer | Rainfall and wind readings | 1 / uCIFI | — | — | Weather context relevant to visibility and lighting demand. |
 | [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5500` Digital Input State | 1 / IPSO Alliance | M | Reusable | Digital-presence input; a profile must define active/clear interpretation. It is not an occupant count or user classification. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5501` Digital Input Counter; `3302/5505` Digital Input Counter Reset | 1 / IPSO Alliance | O | Reusable | Cumulative active-state detections and reset; detections need not represent distinct people or vehicles. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5903` Busy to Clear delay; `3302/5904` Clear to Busy delay | 1 / IPSO Alliance | O | Reusable | Transition delays are relevant to response latency and avoiding rapid oscillation, but do not guarantee end-to-end response time. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5750` Application Type; `3302/5751` Sensor Type | 1 / IPSO Alliance | O | Reusable | Descriptive values do not define controlled pedestrian, vehicle, or cyclist classes or detection geometry. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5501` Digital Input Counter<br />`3302/5505` Digital Input Counter Reset | 1 / IPSO Alliance | O | Reusable | Cumulative active-state detections and reset; detections need not represent distinct people or vehicles. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5903` Busy to Clear delay<br />`3302/5904` Clear to Busy delay | 1 / IPSO Alliance | O | Reusable | Transition delays are relevant to response latency and avoiding rapid oscillation, but do not guarantee end-to-end response time. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence | `3302/5750` Application Type<br />`3302/5751` Sensor Type | 1 / IPSO Alliance | O | Reusable | Descriptive values do not define controlled pedestrian, vehicle, or cyclist classes or detection geometry. |
 | [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/0` Vehicle type | 1 / uCIFI | O | Object-specific | Multi-instance category enumeration is DATEX II v3-aligned; measurement Resource Instance IDs should match category IDs. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/1` Cumulated number; `3432/2` Reset cumulated number; `3432/3` Cumulated number today | 1 / uCIFI | M `3432/3`; O `3432/1-2` | Object-specific | Counts since reset and for today; a daily count alone does not provide short-window demand. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/4-6` Measuring periods; `3432/7-9` Cumulated number during last period | 1 / uCIFI | O | Object-specific | Period durations and paired counts support derived flow rates; no separate rate Resource is exposed. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/10-12` Average speed; `3432/13-15` Average distance during last period | 1 / uCIFI | O | Object-specific | Period statistics are available, but Units are empty and should not be assumed. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/16` Speed limit threshold; `3432/17` Percentage above speed limit | 1 / uCIFI | O | Object-specific | Optional risk context; threshold units and percentage observation window need clarification. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/18` Cumulated number (forward); `3432/19` Cumulated number (reverse) | 1 / uCIFI | O | Object-specific | Directional counts are available, but direction and reset semantics require interpretation. |
-| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/20` Label; `3432/21` UID; `3432/5751` Sensor Type | 1 / uCIFI | O | Object-specific `3432/20-21`; reusable `3432/5751` | Area label and identifier can support integration but do not define a typed link to a lane, street segment, luminaire, or control program. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/1` Cumulated number<br />`3432/2` Reset cumulated number<br />`3432/3` Cumulated number today | 1 / uCIFI | M `3432/3`<br />O `3432/1-2` | Object-specific | Counts since reset and for today; a daily count alone does not provide short-window demand. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/4-6` Measuring periods<br />`3432/7-9` Cumulated number during last period | 1 / uCIFI | O | Object-specific | Period durations and paired counts support derived flow rates; no separate rate Resource is exposed. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/10-12` Average speed<br />`3432/13-15` Average distance during last period | 1 / uCIFI | O | Object-specific | Period statistics are available, but Units are empty and should not be assumed. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/16` Speed limit threshold<br />`3432/17` Percentage above speed limit | 1 / uCIFI | O | Object-specific | Optional risk context; threshold units and percentage observation window need clarification. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/18` Cumulated number (forward)<br />`3432/19` Cumulated number (reverse) | 1 / uCIFI | O | Object-specific | Directional counts are available, but direction and reset semantics require interpretation. |
+| [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3432/20` Label<br />`3432/21` UID<br />`3432/5751` Sensor Type | 1 / uCIFI | O | Object-specific `3432/20-21`<br />reusable `3432/5751` | Area label and identifier can support integration but do not define a typed link to a lane, street segment, luminaire, or control program. |
 | [`3450`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3450.xml) Wet Bulb Globe Temperature | Heat-stress readings | 1 / uCIFI | — | — | Provides heat-stress context and may be co-deployed on lighting infrastructure. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence; [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/5518`, `3432/5518` Timestamp; `3302/6050`, `3432/6050` Fractional Timestamp | 1 / IPSO Alliance (3302); 1 / uCIFI (3432) | O | Reusable | Measurement time and optional sub-second precision; preserve measurement time separately from receipt time. |
-| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence; [`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/6042`, `3432/6042` Measurement Quality Indicator; `3302/6049`, `3432/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality code and level; no dedicated sensor-health or stale-input state is supplied. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence<br />[`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/5518`, `3432/5518` Timestamp<br />`3302/6050`, `3432/6050` Fractional Timestamp | 1 / IPSO Alliance (3302)<br />1 / uCIFI (3432) | O | Reusable | Measurement time and optional sub-second precision; preserve measurement time separately from receipt time. |
+| [`3302`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3302.xml) Presence<br />[`3432`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3432.xml) Traffic Counter | `3302/6042`, `3432/6042` Measurement Quality Indicator<br />`3302/6049`, `3432/6049` Measurement Quality Level | 0 / OMA (Common Resource) | O | Reusable | Optional quality code and level; no dedicated sensor-health or stale-input state is supplied. |
 
 ## Mappable information
 
@@ -758,15 +728,13 @@ Trees, buildings, terrain and shadows are not expected to be represented by ligh
 ## Data Model
 
 - Location (OMA) Object [#6](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml)
-- Luminaire Asset (OMA) Object [#3417](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
 
 ### Existing Object and Resource Evidence
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`6`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml) Location | `6/0` Latitude; `6/1` Longitude | 0 / OMA | M | Object-specific | Provides a location join key for external GIS data; it does not represent vegetation, buildings, terrain, or shadows. |
-| [`3417`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml) Luminaire Asset | `3417/1` Asset GTIN; `3417/13` Luminaire identification; `3417/14` Luminaire identification number | 1 / uCIFI | M GTIN; O identification | Object-specific | Provides asset identity for external GIS association, not physical-context measurements. |
+| [`6`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/6.xml) Location | `6/0` Latitude<br />`6/1` Longitude | 0 / OMA | M | Object-specific | Provides a location join key for external GIS data; it does not represent vegetation, buildings, terrain, or shadows. |
 
 ## Mappable information
 
@@ -823,11 +791,11 @@ The Smart Data Model should join those records using persistent asset identifier
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`3`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml) Device | `3/0` Manufacturer; `3/1` Model Number; `3/2` Serial Number | 0 / OMA | O | Reusable | Identifies the controlling device, not necessarily the physical luminaire. |
-| [`3410`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml) Device Extension | `3410/4` Asset identifier; `3410/5` Installation date; `3410/9` Device operating hours | 1 / uCIFI | O | Object-specific | Supports installation-date and operating-hours lifecycle tracking. |
+| [`3`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml) Device | `3/0` Manufacturer<br />`3/1` Model Number<br />`3/2` Serial Number | 0 / OMA | O | Reusable | Identifies the controlling device, not necessarily the physical luminaire. |
+| [`3410`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml) Device Extension | `3410/4` Asset identifier<br />`3410/5` Installation date<br />`3410/9` Device operating hours | 1 / uCIFI | O | Object-specific | Supports installation-date and operating-hours lifecycle tracking. |
 | [`3410`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3410.xml) Device Extension | `3410/7` Maintenance | 1 / uCIFI | O | Object-specific | Boolean flag indicating the device is currently in maintenance mode. |
-| [`3417`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml) Luminaire Asset | `3417/1` Asset GTIN; `3417/2` Year of manufacture; `3417/3` Week of manufacture | 1 / uCIFI | M GTIN; O year/week | Object-specific | Manufacturer-level lifecycle identity for the physical luminaire. |
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/15` Lamp operating hours; `3416/56` Driver operating hours; `3416/64` Lamp max operating hours threshold; `3416/65` Lamp max operating hours exceeded | 1 / uCIFI | O | Object-specific | Supports end-of-life prediction using cumulative operating time and a configurable threshold. |
+| [`3417`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3417.xml) Luminaire Asset | `3417/1` Asset GTIN<br />`3417/2` Year of manufacture<br />`3417/3` Week of manufacture | 1 / uCIFI | M GTIN<br />O year/week | Object-specific | Manufacturer-level lifecycle identity for the physical luminaire. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/15` Lamp operating hours<br />`3416/56` Driver operating hours<br />`3416/64` Lamp max operating hours threshold<br />`3416/65` Lamp max operating hours exceeded | 1 / uCIFI | O | Object-specific | Supports end-of-life prediction using cumulative operating time and a configurable threshold. |
 
 ## Mappable information
 
@@ -874,6 +842,7 @@ The principal gap is a defined minimum profile subset for each transport technol
 - Device (OMA) Object [#3](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml)
 - Connectivity Monitoring (OMA) Object [#4](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml)
 - Connectivity Statistics (OMA) Object [#7](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/7.xml)
+- LPWAN Communication (OMA) Object [#3412](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3412.xml)
 - LPWAN Mesh Connectivity (OMA) Object [#3447](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3447.xml)
 - LPWAN Mesh Statistics (OMA) Object [#3448](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3448.xml)
 - Street Light (Smart Data Models) Object [#Streetlight](https://github.com/smart-data-models/dataModel.Streetlighting/blob/master/Streetlight/doc/spec.md)
@@ -882,11 +851,12 @@ The principal gap is a defined minimum profile subset for each transport technol
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`4`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml) Connectivity Monitoring | `4/2` Radio Signal Strength; `4/3` Link Quality | 0 / OMA | M signal strength; O link quality | Reusable | Generic bearer-agnostic signal-quality Resources. |
-| [`4`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml) Connectivity Monitoring | `4/0` Network Bearer; `4/1` Available Network Bearer | 0 / OMA | M | Reusable | Identifies the transport technology in use and available. |
-| [`7`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/7.xml) Connectivity Statistics | `7/2` Tx Data; `7/3` Rx Data; `7/8` Collection Period | 0 / OMA | O | Reusable | Traffic-volume statistics over a bounded collection window. |
-| [`3447`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3447.xml) LPWAN Mesh Connectivity | `3447/3` Status; `3447/4` Connection Errors; `3447/30` Received Signal Strength Indication; `3447/29` Signal to noise ratio | 1 / uCIFI | M status; O others | Object-specific | Mesh-specific connectivity status and RF quality for street-lighting mesh deployments. |
-| [`3448`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3448.xml) LPWAN Mesh Statistics | `3448/4` Tx Discarded packets; `3448/9` Rx Malformed Packets; `3448/11` Rx duplicate Packets | 1 / uCIFI | O | Object-specific | Mesh-network error statistics collected over a Start/Stop window. |
+| [`4`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml) Connectivity Monitoring | `4/2` Radio Signal Strength<br />`4/3` Link Quality | 0 / OMA | M signal strength<br />O link quality | Reusable | Generic bearer-agnostic signal-quality Resources. |
+| [`4`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/4.xml) Connectivity Monitoring | `4/0` Network Bearer<br />`4/1` Available Network Bearer | 0 / OMA | M | Reusable | Identifies the transport technology in use and available. |
+| [`7`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/7.xml) Connectivity Statistics | `7/2` Tx Data<br />`7/3` Rx Data<br />`7/8` Collection Period | 0 / OMA | O | Reusable | Traffic-volume statistics over a bounded collection window. |
+| [`3412`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3412.xml) LPWAN Communication | `3412/18` Signal to noise ratio<br />`3412/20` Received Signal Strength Indication | 1 / uCIFI | O | Object-specific | Cellular-specific connectivity status and RF quality for street-lighting cellular deployments. |
+| [`3447`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3447.xml) LPWAN Mesh Connectivity | `3447/3` Status<br />`3447/4` Connection Errors<br />`3447/30` Received Signal Strength Indication<br />`3447/29` Signal to noise ratio | 1 / uCIFI | M status<br />O others | Object-specific | Mesh-specific connectivity status and RF quality for street-lighting mesh deployments. |
+| [`3448`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3448.xml) LPWAN Mesh Statistics | `3448/4` Tx Discarded packets<br />`3448/9` Rx Malformed Packets<br />`3448/11` Rx duplicate Packets | 1 / uCIFI | O | Object-specific | Mesh-network error statistics collected over a Start/Stop window. |
 | [`3`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3.xml) Device | `3/11` Error Code | 0 / OMA | — | — | Enumerated value 7 identifies IP connectivity failure, distinct from other device errors. |
 
 ## Mappable information
@@ -926,6 +896,8 @@ The Program Scheduler family and Object 3416 provide autonomous schedules, defau
 
 Presence- and traffic-driven fallback still needs rules for invalid or stale inputs, response timing, safety minima, priorities and recovery. These behaviours should be specified and tested in a Public Lighting profile using existing control mechanisms where possible.
 
+Schedule Framework is described in details in https://www.openmobilealliance.org/release/uCIFI/V1_0-20250530-A/OMA-TS-uCIFI-Schedule-Framework-V1_0-20250530-A.pdf
+
 ## Data Model
 
 - Outdoor Lamp Controller (OMA) Object [#3416](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml)
@@ -938,12 +910,12 @@ Presence- and traffic-driven fallback still needs rules for invalid or stale inp
 
 | Object | Resource evidence | Source / Owner | Requirement status | Reuse | Assessment |
 |---|---|---|---|---|---|
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/4` Default dimming level; `3416/55` Default light color temperature | 1 / uCIFI | O | Object-specific | Values applied autonomously when no schedule or manual override is active. |
-| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/1` Command; `3416/50` Manual override start time; `3416/51` Manual override end time; `3416/53` Manual override default duration; `3416/54` Manual override active | 1 / uCIFI | M command; O others | Object-specific | Bounded override automatically expires and reverts to schedule/default; active status identifies the override transition. |
-| [`3452`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3452.xml) Program Scheduler | `3452/1` State; `3452/2` Priority; `3452/3` Calendar Rules; `3452/4` Program Function; `3452/6-7` Output Instances/Targets | 1 / uCIFI | M | Object-specific | Supports local multi-program scheduling and priority-based conflict resolution. |
-| [`3453`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3453.xml) Calendar Rule | `3453/2` Start Date; `3453/3` End Date; `3453/4` Date Rule | 1 / uCIFI | O | Object-specific | Defines when a schedule applies, including seasonal schedules. |
-| [`3454`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3454.xml) Program Function | `3454/1` Run Condition; `3454/4-5` Time Input/Output Array | 1 / uCIFI | M | Object-specific | Defines locally executed time-based or sensor-based control logic. |
-| [`3457`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3457.xml) Program Manager | `3457/11` Error Conditions; `3457/13` Supported Capabilities | 1 / uCIFI | M | Object-specific | Reports scheduling-engine health and capabilities; Error Conditions can signal that no valid program is available. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/4` Default dimming level<br />`3416/55` Default light color temperature | 1 / uCIFI | O | Object-specific | Values applied autonomously when no schedule or manual override is active. |
+| [`3416`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3416.xml) Outdoor Lamp Controller | `3416/1` Command<br />`3416/50` Manual override start time<br />`3416/51` Manual override end time<br />`3416/53` Manual override default duration<br />`3416/54` Manual override active | 1 / uCIFI | M command<br />O others | Object-specific | Bounded override automatically expires and reverts to schedule/default; active status identifies the override transition. |
+| [`3452`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3452.xml) Program Scheduler | `3452/1` State<br />`3452/2` Priority<br />`3452/3` Calendar Rules<br />`3452/4` Program Function<br />`3452/6-7` Output Instances/Targets | 1 / uCIFI | M | Object-specific | Supports local multi-program scheduling and priority-based conflict resolution. |
+| [`3453`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3453.xml) Calendar Rule | `3453/2` Start Date<br />`3453/3` End Date<br />`3453/4` Date Rule | 1 / uCIFI | O | Object-specific | Defines when a schedule applies, including seasonal schedules. |
+| [`3454`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3454.xml) Program Function | `3454/1` Run Condition<br />`3454/4-5` Time Input/Output Array | 1 / uCIFI | M | Object-specific | Defines locally executed time-based or sensor-based control logic. |
+| [`3457`](https://github.com/OpenMobileAlliance/lwm2m-registry/blob/prod/3457.xml) Program Manager | `3457/11` Error Conditions<br />`3457/13` Supported Capabilities | 1 / uCIFI | M | Object-specific | Reports scheduling-engine health and capabilities; Error Conditions can signal that no valid program is available. |
 
 ## Mappable information
 
