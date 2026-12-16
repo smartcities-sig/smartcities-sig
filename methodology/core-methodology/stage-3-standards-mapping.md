@@ -89,7 +89,7 @@ Bringing the assessment results together, and mapping each Service Domain onto S
 # Example of mapping from OMA to SmartDataModels
 
 <figure>
-    <img src="images/Extending-SDM-OMA.png" alt="Extending a Smart Data Model with OMA LwM2M objects: OMA objects 3303 Temperature, 5700 Sensor Value, 5701 Sensor Units, the LwM2M Observation timestamp and the LwM2M Registration endpoint feed the temperature property (value, unit, observedAt, observedBy) of an extended ServiceZone entity type, which inherits type, id, name and location from the base Smart Data Models entity type, shown with example instance values for Plaza de España, Madrid">
+    <img src="../../public/images/Extending-SDM-OMA.png" alt="Extending a Smart Data Model with OMA LwM2M objects: OMA objects 3303 Temperature, 5700 Sensor Value, 5701 Sensor Units, the LwM2M Observation timestamp and the LwM2M Registration endpoint feed the temperature property (value, unit, observedAt, observedBy) of an extended ServiceZone entity type, which inherits type, id, name and location from the base Smart Data Models entity type, shown with example instance values for Plaza de España, Madrid">
     <figcaption><i>Figure — Extending a Smart Data Model entity type with OMA LwM2M objects</i></figcaption>
 </figure>
 
