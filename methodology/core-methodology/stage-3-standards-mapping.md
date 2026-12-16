@@ -88,58 +88,11 @@ Bringing the assessment results together, and mapping each Service Domain onto S
 ---
 # Example of mapping from OMA to SmartDataModels
 
-```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 15, 'rankSpacing': 45, 'curve': 'linear'}}}%%
-flowchart LR
+<figure>
+    <img src="images/Extending-SDM-OMA.png" alt="Extending a Smart Data Model with OMA LwM2M objects: OMA objects 3303 Temperature, 5700 Sensor Value, 5701 Sensor Units, the LwM2M Observation timestamp and the LwM2M Registration endpoint feed the temperature property (value, unit, observedAt, observedBy) of an extended ServiceZone entity type, which inherits type, id, name and location from the base Smart Data Models entity type, shown with example instance values for Plaza de España, Madrid">
+    <figcaption><i>Figure — Extending a Smart Data Model entity type with OMA LwM2M objects</i></figcaption>
+</figure>
 
-subgraph OMA["OMA LwM2M — Temperature 3303"]
-    direction TB
-    OBJ["3303 Temperature<br/>(urn:oma:lwm2m:ext:3303)"]
-    R5700["5700 Sensor Value<br/>(Float, mandatory)"]
-    R5701["5701 Sensor Units<br/>(String)"]
-    TS["LwM2M Observation<br/>(timestamp)"]
-    EP["LwM2M Registration<br/>(device endpoint)"]
-end
-
-subgraph NGSI["Flattened NGSI-LD entity"]
-    direction TB
-    ID["id"]
-    TYPE["type"]
-    NAME["name.value"]
-    LOC["location.value (GeoProperty)"]
-    TEMP["temperature.value = 17"]
-    UNIT["temperature.unitCode = CEL"]
-    OBS["temperature.observedAt = 2026-11-25T11:00:00Z"]
-    BY["temperature.observedBy = Device:sensor-01"]
-    CTX["@context"]
-end
-
-subgraph SZ["Smart Data Models — ServiceZone"]
-    direction TB
-    PTYPE["type: ServiceZone"]
-    PNAME["name: AAQERQW-Plaza de España"]
-    PLOC["location: Point [-3.7121, 40.4238]"]
-    PCTX["@context: smartdatamodels + ngsi-ld-core"]
-    PID["id: urn:ngsi-ld:PointOfInterest:<br/>28079004-Pza.deEspanya"]
-end
-
-%% OMA → entity
-R5700 ==>|"main 1:1 mapping"| TEMP
-R5701 -->|"unit → UN/CEFACT code"| UNIT
-TS -->|"observation timestamp"| OBS
-EP -->|"source device"| BY
-OBJ -->|"semantic resolution<br/>3303 → temperature"| CTX
-
-%% Entity → SZ (the entity takes these attributes from the SZ)
-ID -.->|"takes id from the SZ"| PID
-TYPE -.->|"takes type from the SZ"| PTYPE
-NAME -.->|"takes name from the SZ"| PNAME
-LOC -.->|"takes location from the SZ"| PLOC
-CTX -.->|"takes context from the SZ"| PCTX
-
-style R5700 stroke-width:3px
-style TEMP stroke-width:3px
-```
 
 ---
 # Validation and Interoperability Considerations
