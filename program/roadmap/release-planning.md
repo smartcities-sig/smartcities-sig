@@ -6,106 +6,62 @@ layout: web
 
 # {{ $doc.title }}
 
-This document defines the high-level execution roadmap, milestones, and expected deliverables for the Smart Cities SIG PoC initiative between May 2026 and the Proof of Concept phase in 2027. Phases 2, 3 and 5 follow the [four stages of the methodology](/methodology/core-methodology/methodology-overview.md); dates after November 2026 are indicative until the group agrees them.
+This roadmap covers the joint position paper on how the [SIG methodology](/methodology/core-methodology/methodology-overview.md) can support open municipal procurement and semantic interoperability. The paper links municipal operational needs, device and object catalogs, data semantics, standards-based interoperability and open procurement practices. Its aim is to help municipalities specify interoperable solutions and avoid vendor lock-in.
 
-The purpose of this plan is to provide participants, contributors, and future stakeholders with a clear understanding of:
-- the planned phases of execution,
-- major objectives and deliverables,
-- expected validation milestones,
-- and the timeline leading to the Smart City Expo World Congress 2026 showcase.
-
-The roadmap is intentionally lightweight and iterative, reflecting the Proof of Concept nature of the initiative while maintaining focus on interoperability, reusable outputs, and ecosystem collaboration.
+The paper must be ready by **1 March 2027**, so that it can be presented at the semantic interoperability workshop near Paris in the first week of March 2027. The scope, authorship, review process and publication arrangements are still open. The candidate co-authors are Madrid, OMA, FIWARE and AIOTI. These points will be decided at the SIG meeting on 20 January 2027.
 
 ```mermaid
 gantt
-    title Smart Cities SIG Timeline and Expected Milestones
+    title Joint Position Paper — Open Municipal Procurement and Semantic Interoperability
     dateFormat  YYYY-MM-DD
-    axisFormat  %b %Y
+    axisFormat  %d %b
 
-    section Phase 1 — Initiative Foundation
-    SIG operational setup                         :p1a, 2026-05-01, 2026-06-30
-    Participation rules                          :p1b, 2026-05-01, 2026-06-30
-    Governance model                             :p1c, 2026-05-01, 2026-06-30
-    Communication infrastructure                 :p1d, 2026-05-01, 2026-06-30
-    GitHub setup                                 :p1e, 2026-05-01, 2026-06-30
-    Community engagement                         :p1f, 2026-05-15, 2026-06-30
-    Select initial municipal domains             :p1g, 2026-06-01, 2026-06-30
-
-    section Phase 2 — Operational Semantics Engineering (Stages 1–2)
-    Municipal operational needs capture          :p2a, 2026-06-01, 2026-08-31
-    Operational semantics definition             :p2b, 2026-06-15, 2026-08-31
-    Semantic capability identification           :p2c, 2026-06-15, 2026-08-31
-    Reusable semantic capability model            :p2d, 2026-06-15, 2026-08-31
-    Second domain assessment kickoff              :milestone, p2e, 2026-08-31, 0d
-
-    section Phase 3 — Standards Capability Assessment (Stage 3)
-    Public Lighting domain assessment             :p3a, 2026-08-01, 2026-10-31
-    Assessment methodology validation             :p3b, 2026-08-01, 2026-10-31
-    Water and Irrigation domain assessment        :p3c, 2026-08-15, 2026-10-31
-    OMA semantic capability assessment            :p3d, 2026-08-15, 2026-10-31
-    Smart Data Models assessment                  :p3d, 2026-08-15, 2026-10-31
-    Cross-organization capability assessment      :p3d, 2026-08-15, 2026-10-31
-    Gap analysis and standards recommendations    :p3e, 2026-10-01, 2026-10-31
-
-    section Phase 4 — Knowledge Sharing and Community Adoption
-    Semantic capabilities and municipality questions :p4a, 2026-10-16, 2026-10-31
-    OMA and Smart Data Models assessment reports  :p4b, 2026-10-16, 2026-10-31
-    Assessment findings and lessons learned       :p4c, 2026-10-16, 2026-10-31
-    Future domains and community roadmap           :p4d, 2026-11-01, 2026-11-30
-    Smart City Expo World Congress                 :milestone, p4e, 2026-11-05, 0d
-
-    section Phase 5 — Smart Data Models Realization (Stage 4)
-    Public Lighting Smart City Profile            :p5a, 2026-11-15, 2027-02-28
-    Water and Irrigation Smart City Profile       :p5b, 2026-12-01, 2027-03-31
-
-    section Phase 6 — Proof of Concept Validation
-    Proof of Concept deployments                  :p6a, 2027-03-01, 2027-06-30
+    section Joint Position Paper
+    Intro meeting with AIOTI semantic interoperability group :a1, 2027-01-08, 2027-01-16
+    Delivery plan agreed (SIG meeting)        :milestone, m1, 2027-01-20, 0d
+    Scope, outline and authorship             :a2, 2027-01-20, 2027-01-31
+    Drafting                                  :a3, 2027-02-01, 2027-02-17
+    SIG review                                :a4, 2027-02-18, 2027-02-24
+    Final edits                               :a5, 2027-02-25, 2027-02-28
+    Paper ready                               :milestone, m2, 2027-03-01, 0d
 ```
 
-### Phase Summary and Key Milestones
+### Key Milestones
 
 <table>
-  <caption><strong>Phase Summary and Key Milestones</strong></caption>
+  <caption><strong>Key Milestones</strong></caption>
   <thead>
     <tr>
-      <th>Phase</th>
-      <th>Timeline</th>
-      <th>Main Objective</th>
+      <th>Milestone</th>
+      <th>Date</th>
+      <th>Outcome</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Phase 1 — Initiative Foundation</td>
-      <td>May–June 2026</td>
-      <td>Establish the governance, participation model, collaboration infrastructure, community, and initial municipal domains for the Smart Cities SIG.</td>
+      <td>AIOTI introductory meeting</td>
+      <td>Mid-January 2027</td>
+      <td>Start the collaboration with the AIOTI semantic interoperability group and get expert feedback on the SIG's semantic approach.</td>
     </tr>
     <tr>
-      <td>Phase 2 — Operational Semantics Engineering</td>
-      <td>June–August 2026</td>
-      <td>Capture municipal operational needs, define their operational semantics, and organize them into reusable semantic capabilities.</td>
+      <td>Delivery plan agreed</td>
+      <td>20 January 2027</td>
+      <td>Agree the paper's scope, outline, authorship and review process at the SIG meeting.</td>
     </tr>
     <tr>
-      <td>Phase 3 — Standards Capability Assessment</td>
-      <td>August–October 2026</td>
-      <td>Apply and validate the methodology through domain and cross-standard assessments, identify interoperability gaps, and formulate recommendations for standards organizations.</td>
+      <td>Draft complete</td>
+      <td>17 February 2027</td>
+      <td>Full draft ready for SIG review.</td>
     </tr>
     <tr>
-      <td>Phase 4 — Knowledge Sharing and Community Adoption</td>
-      <td>October–November 2026</td>
-      <td>Publish the semantic capabilities, the municipality questions, the OMA and Smart Data Models assessment reports, findings, and recommendations, and present the initiative at Smart City Expo World Congress.</td>
-    </tr>
-    <tr>
-      <td>Phase 5 — Smart Data Models Realization</td>
-      <td>November 2026–Q1 2027 (indicative)</td>
-      <td>Consolidate the Stage 3 results into a Smart City Profile for each Service Domain, checked against the Digital Twin questions, with residual gaps recorded.</td>
-    </tr>
-    <tr>
-      <td>Phase 6 — Proof of Concept Validation</td>
-      <td>2027 (indicative)</td>
-      <td>Validate the Smart City Profiles in real deployments and feed the lessons back into Stage 1.</td>
+      <td>Paper ready</td>
+      <td>1 March 2027</td>
+      <td>Final version ready to present at the semantic interoperability workshop near Paris (first week of March 2027).</td>
     </tr>
   </tbody>
 </table>
+
+The group also discussed later opportunities in 2027: AIOTI events, smart city events in the second half of the year, and a possible municipal pilot. None of these is committed yet.
 
 ## Status (31 October 2026)
 
