@@ -86,7 +86,50 @@ A candidate is not yet a mapping. Checking that the OMA objects can feed the Sma
 Bringing the assessment results together, and mapping each Service Domain onto Smart Data Models and ontologies, is the work of [Stage 4](/methodology/core-methodology/stage-4-smart-data-models-realization.md).
 
 ---
+# Example of mapping from OMA to SmartDataModels
 
+<figure>
+    <img src="../../public/images/Extending-SDM-OMA.png" alt="Extending a Smart Data Model with OMA LwM2M objects: OMA objects 3303 Temperature, 5700 Sensor Value, 5701 Sensor Units, the LwM2M Observation timestamp and the LwM2M Registration endpoint feed the temperature property (value, unit, observedAt, observedBy) of an extended ServiceZone entity type, which inherits type, id, name and location from the base Smart Data Models entity type, shown with example instance values for Plaza de España, Madrid">
+    <figcaption><i>Figure — Extending a Smart Data Model entity type with OMA LwM2M objects</i></figcaption>
+</figure>
+
+## Reading the Example
+
+The municipality wants to know the temperature at a public space: the Plaza de España service zone in Madrid. The figure shows how that need is met by taking a city model that already exists, adding temperature to it, and filling the new property with readings from a sensor.
+
+The figure has three parts.
+
+- **Base Entity Type (right).** An existing Smart Data Model for a service zone already defines the zone's `type`, `id`, `name` and `location`. The city does not redefine these properties; the extended model inherits them, as the dotted arrows from the right show.
+- **OMA LwM2M Objects (left).** These describe what the sensor reports, in the OMA LwM2M standard for devices: object 3303 Temperature, with resource 5700 for the measured value and resource 5701 for its units, together with the time of the observation and the endpoint the device registered with.
+- **Extended Entity Type (centre).** The resulting Smart Data Model keeps the inherited properties and adds one new property, `temperature`, whose content comes from the OMA objects, as the dotted arrows from the left show.
+
+The boxes beside the extended entity type hold example values: together they form one instance of the extended model, a single ServiceZone as it would appear in the city's data. The table lists where each part of the new property comes from.
+
+| OMA source | Property in the extended model | Example value |
+|---|---|---|
+| 3303 Temperature | `temperature` | — |
+| 5700 Sensor Value | `temperature.value` | 17 |
+| 5701 Sensor Units | `temperature.unit` | CEL (degrees Celsius) |
+| LwM2M Observation | `temperature.observedAt` | 2026-11-25T11:00:00Z |
+| LwM2M Registration | `temperature.observedBy` | https://…/Device:sensor-01 |
+
+### The Measurement Belongs to the Place, Not the Device
+
+The temperature describes the service zone, so it is recorded on the service zone. The sensor appears only as the source of the reading, in `observedBy`. If the sensor is replaced, the service zone keeps its identity and its history; only the source of new readings changes. This keeps the way the city represents its places and assets separate from the way it manages its devices.
+
+### Details That Travel With the Reading
+
+A temperature of 17 means little on its own: a reader also needs its unit, when it was measured and what measured it. NGSI-LD, the information model behind Smart Data Models, allows a property to carry properties of its own. The figure groups the value, unit, observation time and observing device inside the `temperature` box for this reason: they belong to that one reading, not to the service zone as a whole.
+
+### Not a One-to-One Mapping
+
+One device or OMA object can supply information to several city entities, and one city entity can draw information from several devices. A real use case may extend the same model with several observed properties, such as temperature, air pollution and crowding, each fed by different OMA objects or devices.
+
+### Where This Fits in the Methodology
+
+Stage 3 identifies the candidates shown here: a Smart Data Model whose entity type matches the municipality's service zone, and OMA objects that can supply the temperature. Confirming that the objects can feed the model, and extending the model where it falls short, as in this example, is the work of [Stage 4](/methodology/core-methodology/stage-4-smart-data-models-realization.md).
+
+---
 # Validation and Interoperability Considerations
 
 Stage 3 validates each ecosystem on its own: whether it can carry each capability consistently, considering semantic consistency, contextual completeness, measurement comparability, and provenance integrity.
